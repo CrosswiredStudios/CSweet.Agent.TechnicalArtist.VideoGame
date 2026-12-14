@@ -10,7 +10,7 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     internal const int DefaultOutputTokens = 128_000;
     private const int MinimumOutputTokens = 1_000;
     public override string AgentId => "com.csweet.video-game-technical-artist";
-    public override string Version => "3.1.4";
+    public override string Version => "3.2.0";
     protected override AgentConfigurationBuilder Configure(AgentConfigurationBuilder builder) =>
         base.Configure(builder)
             .Number("maxContextWindowTokens", "Maximum context-window tokens", required: true,
@@ -36,6 +36,6 @@ public sealed class SpecialistAgent : VideoGameSpecialistAgentBase
     }
     protected override string RoleKey => "technical-artist";
     protected override string ArtifactTypeKey => "video-game.technical-art-delivery.v1";
-    protected override string RolePrompt => "Own asset import pipelines, materials, shaders, rigs, compression, engine readiness, and visual performance validation. Translate visual targets into measurable runtime constraints.";
+    protected override string RolePrompt => CSweet.Agent.SDK.DeliveryInstructions.Overview + "\n" + "Own asset import pipelines, materials, shaders, rigs, compression, engine readiness, and visual performance validation. Translate visual targets into measurable runtime constraints.";
     protected override IReadOnlyList<string> RequiredSections => ["Pipeline", "Imports", "Materials and Shaders", "Rigging", "Compression", "Performance Validation", "Engine Readiness"];
 }
