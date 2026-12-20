@@ -1,5 +1,7 @@
 # Video Game Technical Artist
 
+[Version 3.2.1](releases/3.2.1.md) uses Agent SDK 5.66.0 to retry transient lease renewal failures within the confirmed lease.
+
 Owns import pipelines, shaders, materials, rigs, compression, engine readiness, and visual performance.
 
 ## Contract
